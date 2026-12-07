@@ -110,7 +110,11 @@ textarea{width:100%;min-height:110px;font:inherit;color:var(--ink);background:tr
 .fc{width:46px;height:48px;overflow:visible}.mt3 .fc{width:62px;height:65px}#habp input{background:#E8C4CC;color:#3B0F1A;border:1px solid rgba(107,29,49,.25)}#habp .hc{border-color:#6B1D31;color:#6B1D31}#habp .hc.d{background:#6B1D31;color:#F7EDE4}#habp .mini.x{color:#6B1D31}#habp .ghost{border-color:rgba(107,29,49,.45);color:#6B1D31}#habp .fr{display:block;background:#E8C4CC;color:#6B1D31;transform:none;margin:8px 0 10px}#habp h2{font-size:24px;color:#6B1D31}#habp small{color:#7A4A55;opacity:1}#habp{position:relative;overflow:hidden;background:var(--hero);color:var(--rose);border:0}#habp>:not(.fl){position:relative;z-index:1}#habp h2,#habp label{color:var(--rose)}#habp .fr{background:rgba(232,196,204,.16);color:var(--rose)}#habp small{color:var(--rose);opacity:.85}#habp .hc{border-color:var(--rose);color:var(--rose)}#habp .hc.d{background:var(--rose);color:var(--hero)}#habp .mini.x{color:var(--rose)}#habp .ghost{border-color:rgba(232,196,204,.5);color:var(--rose)}
 .hero input.chn{background:var(--rose);color:var(--dk);border:0;border-radius:999px;padding:9px 16px;font-weight:700;flex:1;min-width:150px}.hero .hb{position:relative;z-index:1;gap:8px}
 #onb{position:fixed;inset:0;background:var(--bg);z-index:20;display:grid;place-items:center;padding:20px;overflow:auto}.ob{max-width:420px;width:100%}.ob label{display:block;margin:10px 0;font-weight:500}.ob input{width:100%;margin-top:4px}
-#onb{display:flex!important}.ob{margin:auto;position:relative;overflow:hidden;background:var(--hero);color:var(--rose);border:0}.ob>:not(.fl){position:relative;z-index:1}.ob h2,.ob label,.ob .mute{color:var(--rose)}.ob input{background:#E8C4CC;color:#3B0F1A;border:1px solid rgba(107,29,49,.25)}.ob input::placeholder{color:#8A5A66}.ob .btn.full{background:var(--rose);color:var(--dk)}</style>
+#onb{display:flex!important}.ob{margin:auto;position:relative;overflow:hidden;background:var(--hero);color:var(--rose);border:0}.ob>:not(.fl){position:relative;z-index:1}.ob h2,.ob label,.ob .mute{color:var(--rose)}.ob input{background:#E8C4CC;color:#3B0F1A;border:1px solid rgba(107,29,49,.25)}.ob input::placeholder{color:#8A5A66}.ob .btn.full{background:var(--rose);color:var(--dk)}#onb{background:var(--hero)!important}.ob{background:transparent!important;width:100%;max-width:440px}
+.ob input{display:block;width:100%;min-width:0;max-width:100%;height:46px;padding:0 16px;border-radius:14px;-webkit-appearance:none;appearance:none;box-sizing:border-box;line-height:normal;font-size:16px}
+.ob input[type=date]{text-align:left;color-scheme:light}.ob input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}.ob input[type=date]:invalid::before{content:"dd/mm/aaaa";color:#8A5A66}
+.ob .btn.full{height:50px;padding:0}
+#wn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));background:#B3263E;color:#fff;padding:12px 16px;border-radius:14px;z-index:30;font-weight:700}</style>
 </head>
 <body>
 <div class="app">
@@ -151,7 +155,8 @@ const SK="meutreino3";
 try{const d=JSON.parse(localStorage.getItem(SK)||"null");if(d)ONB=true;if(d)({WK,M,V,META,LOG,J,HAB,WS,GOAL,CARN,tw,WG,PL,MS,ALT,NAME,CHN,ONB}=Object.assign({WK,M,V,META,LOG,J,HAB,WS,GOAL,CARN,tw,WG,PL,MS,ALT,NAME,CHN,ONB},d))}catch(e){}
 if(!WK[tw])tw=Object.keys(WK)[0];
 const D={},fixD=()=>{for(const k in D)delete D[k];for(const k in WK)D[k]=WK[k].ex.map(e=>Array(e.s).fill(false))};fixD();
-const ST=()=>({WK,M,V,META,LOG,J,HAB,WS,GOAL,CARN,tw,WG,PL,MS,ALT,NAME,CHN,ONB}),save=()=>{const s=JSON.stringify(Object.assign(ST(),{_t:Date.now()}));try{localStorage.setItem(SK,s)}catch(e){toast("Não consegui salvar neste aparelho")}clearTimeout(save.h);save.h=setTimeout(()=>push(s),1500)};
+const ST=()=>({WK,M,V,META,LOG,J,HAB,WS,GOAL,CARN,tw,WG,PL,MS,ALT,NAME,CHN,ONB}),SZ=o=>JSON.stringify(o);let LASTS=SZ(ST()),RDY=false;
+const save=()=>{const b=SZ(ST());if(b===LASTS)return;LASTS=b;const s=SZ(Object.assign(ST(),{_t:Date.now()}));let ok=true;try{localStorage.setItem(SK,s)}catch(e){ok=false;try{const q=JSON.parse(s);for(const d in q.J)(q.J[d].bd||[]).forEach(z=>{if(z.s&&z.s.startsWith("data:"))z.s=""});localStorage.setItem(SK,SZ(q));warn("As fotos não couberam no armazenamento deste aparelho. Treinos, dieta e medidas foram salvos, mas as fotos podem sumir.")}catch(e2){warn("Não consegui salvar neste aparelho. Seus dados novos podem se perder ao fechar o app.")}}if(ok)warn("");clearTimeout(save.h);save.h=setTimeout(()=>push(s),1500)};
 const curW=()=>{const t=iso(N());let r=0;WS.forEach((w,i)=>{if(w.a<=t)r=i});return r},cur=k=>{for(let i=WS.length-1;i>=0;i--){const v=V[WS[i].id];if(v&&v[k]!=null)return v[k]}return MS.find(x=>x[0]==k)[3]},kc=()=>M.reduce((a,m)=>a+(m.s>=0?m.o[m.s].k:0),0);
 function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>e.hidden=true,2400)}
 function show(v){$$(".view").forEach(e=>e.classList.toggle("on",e.id==v));$$("[data-v]").forEach(b=>b.classList.toggle("on",b.dataset.v==v));all();scrollTo(0,0)}
@@ -169,7 +174,7 @@ $("#hoje").innerHTML=`<p class="mute" data-day="${ti}" style="cursor:pointer">${
 <div class="g3"><div class="card rose"><small>Calorias de hoje</small><div class="rw">${ring(k/GOAL,58,8,"#4A1220")}<div><b>${k}</b><br><small>de ${f(GOAL)} kcal</small></div></div></div>
 <div class="card peach"><small>Peso</small><div class="fat">${f(cur("peso"))} kg</div><small>começou com ${f(MS[0][3])} kg</small></div>
 ${CARN?`<div class="card olive chd" role="button" tabindex="0"><small>Desafio ${esc(CHN)}</small><div class="fat">🎉 ${cd} dias</div><small>cerca de ${Math.floor(cd/7)} semanas</small></div>`:`<div class="card olive chd" role="button" tabindex="0"><small>Desafio</small><div class="fat">Definir desafio</div><small>toque para criar</small></div>`}</div>
-<div class="card cal calIn"></div>`}
+<div class="card cal calIn"></div><div class="hb" style="margin-top:14px"><button class="mini bkx">Salvar backup</button><label class="mini" style="cursor:pointer">Restaurar backup<input class="bkr" type="file" accept="application/json,.json" hidden></label></div>`}
 function treino(){const el=$("#treino"),ks=Object.keys(WK);
 if(!ow||!WK[ow]){ow=null;const lg=LOG.map((l,i)=>({...l,i})).slice(-6).reverse();el.innerHTML=`<h1>Treinos</h1><p class="fr">${pick(FR.t)}</p>${ks.map(k=>`<div class="card wo" data-o="${k}" role="button" tabindex="0"><div><b>Treino ${k}: ${esc(WK[k].n)}</b>${k==tw?'<span class="tag sm">treino de hoje</span>':""}<br><small>${WK[k].ex.length} exercícios, ${WK[k].ex.reduce((a,e)=>a+e.s,0)} séries</small></div><span class="btn">Abrir</span></div>`).join("")}<button class="ghost nw">+ Novo treino</button>
 <h2 style="font-size:22px;margin:20px 0 10px">Já feitos</h2>${lg.length?lg.map(l=>`<div class="tl"><time>${l.d.slice(8)}/${l.d.slice(5,7)}</time><span style="flex:1">${esc(l.n)}</span><button class="mini x lx" data-i="${l.i}" aria-label="Excluir treino feito">✕</button></div>`).join(""):'<p class="mute">Nenhum treino registrado ainda. O primeiro vai ser lindo.</p>'}`;return}
@@ -218,8 +223,8 @@ function startRest(){rest=60;$("#rt").textContent=mm(rest);$("#rest").hidden=fal
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let t;
 if(t=g("[data-v]")){if(t.dataset.v=="treino")ow=null;show(t.dataset.v)}
 else if(g(".go")){ow=tw;show("treino")}
-else if(t=g(".wo")){ow=t.dataset.o;treino()}
-else if(g(".back")){ow=null;rest=0;$("#rest").hidden=true;treino()}
+else if(t=g(".wo")){ow=t.dataset.o;arm=null;ed2=false;treino()}
+else if(g(".back")){ow=null;arm=null;ed2=false;rest=0;$("#rest").hidden=true;treino()}
 else if(t=g(".set")){const i=+t.dataset.i,j=+t.dataset.j;D[ow][i][j]=!D[ow][i][j];if(D[ow][i][j])startRest();treino()}
 else if(t=g(".step")){const x=WK[ow].ex[+t.dataset.i];x.l=Math.max(0,Math.round((x.l+ +t.dataset.d)*2)/2);treino()}
 else if(g("#pp")){run=!run;treino()}
@@ -270,7 +275,7 @@ document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let t;const
 if(g(".nw")){const id=[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"].find(c=>!WK[c]);if(!id)return;WK[id]={n:"Novo treino",g:"novo treino",ex:[]};D[id]=[];ow=id;ed2=true;treino()}
 else if(g(".ed2")){ed2=!ed2;arm=null;treino()}
 else if(g(".mk")){tw=ow;toast("Treino de hoje atualizado");all()}
-else if(g(".dw")){if(arm!=ow){arm=ow;treino();return}if(ks().length<2){toast("Mantenha pelo menos um treino");arm=null;treino();return}delete WK[ow];delete D[ow];if(tw==ow)tw=ks()[0];ow=null;ed2=false;arm=null;all()}
+else if(g(".dw")){if(arm!=ow){arm=ow;treino();setTimeout(()=>{if(arm){arm=null;if(ow)treino()}},4000);return}if(ks().length<2){toast("Mantenha pelo menos um treino");arm=null;treino();return}delete WK[ow];delete D[ow];if(tw==ow)tw=ks()[0];ow=null;ed2=false;arm=null;all()}
 else if(g(".ax")){WK[ow].ex.push({n:"Novo exercício",s:3,r:"12",l:10,p:10});D[ow].push([false,false,false]);treino()}
 else if(t=g(".rx")){const i=+t.dataset.i;WK[ow].ex.splice(i,1);D[ow].splice(i,1);treino()}
 else if(t=g(".aw")){const l=WS[WS.length-1],a=new Date(l.b+"T00:00");a.setDate(a.getDate()+1);const b=new Date(a);b.setDate(b.getDate()+6);WS.push({id:Date.now(),n:"Semana "+(WS.length+1),a:iso(a),b:iso(b)});sw=WS.length-1;wed=false;prog()}
@@ -306,7 +311,7 @@ else if(c("er"))WK[ow].ex[i].r=t.value||"10";
 else if(c("es")){const s=Math.max(1,Math.round(v||3));WK[ow].ex[i].s=s;D[ow][i]=Array(s).fill(false);treino()}});
 document.addEventListener("input",e=>{if(e.target.classList.contains("rf"))jw().ref=e.target.value});
 ["click","change","input"].forEach(t=>document.addEventListener(t,()=>setTimeout(save,0)));
-function addImg(file,type){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const mx=type=="p"?520:360,k=Math.min(1,mx/Math.max(im.width,im.height)),cv=document.createElement("canvas"),ty=type=="p"?"image/jpeg":"image/png";cv.width=im.width*k;cv.height=im.height*k;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cv.toBlob(async b=>{let s=cv.toDataURL(ty,.75);try{if(typeof claude!=="undefined"){const as=await claude.use("assets");if(as){const u=await as.upload(b);s=u.url}}}catch(e){}jw().bd.push({id:Date.now()+Math.floor(Math.random()*1e3),t:type,s,x:25+Math.random()*20,y:20+Math.random()*20,w:type=="p"?38:26,r:Math.round(Math.random()*12-6)});journal();save()},ty,.75)};im.src=r.result};r.readAsDataURL(file)}
+function addImg(file,type){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const mx=type=="p"?420:300,k=Math.min(1,mx/Math.max(im.width,im.height)),cv=document.createElement("canvas"),ty=type=="p"?"image/jpeg":"image/png";cv.width=im.width*k;cv.height=im.height*k;cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height);cv.toBlob(async b=>{let s=cv.toDataURL(ty,.6);try{if(typeof claude!=="undefined"){const as=await claude.use("assets");if(as){const u=await as.upload(b);s=u.url}}}catch(e){}jw().bd.push({id:Date.now()+Math.floor(Math.random()*1e3),t:type,s,x:25+Math.random()*20,y:20+Math.random()*20,w:type=="p"?38:26,r:Math.round(Math.random()*12-6)});journal();save()},ty,.6)};im.src=r.result};r.readAsDataURL(file)}
 let dr=null;
 document.addEventListener("pointerdown",e=>{const t=e.target.closest(".bi");if(!t)return;bsel=+t.dataset.id;const b=t.parentNode.getBoundingClientRect();dr={id:bsel,x:e.clientX,y:e.clientY,ox:+t.dataset.x,oy:+t.dataset.y,w:b.width,h:b.height};t.setPointerCapture(e.pointerId)});
 document.addEventListener("pointermove",e=>{if(!dr)return;const it=jw().bd.find(q=>q.id==dr.id),t=document.querySelector(`.bi[data-id="${dr.id}"]`);if(!it||!t)return;it.x=Math.max(-5,Math.min(90,dr.ox+(e.clientX-dr.x)/dr.w*100));it.y=Math.max(-5,Math.min(92,dr.oy+(e.clientY-dr.y)/dr.h*100));t.style.left=it.x+"%";t.style.top=it.y+"%"});
@@ -323,11 +328,12 @@ if(g(".mdb")||g(".hbx"))setTimeout(()=>{const x=$(jx=="mood"?"#moodp":"#habp");x
 let DB=null,UID=null;
 function regenWS(){WS=[];for(let i=0;i<60;i++){const a=wd(i);if(CARN&&a>new Date(CARN+"T00:00"))break;if(!CARN&&i>=10)break;WS.push({id:i+1,n:"Semana "+(i+1),a:iso(a),b:iso(wd(i,6))})}if(!WS.length)WS.push({id:1,n:"Semana 1",a:iso(wd(0)),b:iso(wd(0,6))});sw=0}
 function applyState(x){({WK,M,V,META,LOG,J,HAB,WS,GOAL,CARN,tw,WG,PL,MS,ALT,NAME,CHN,ONB}=Object.assign(ST(),x));if(!WK[tw])tw=Object.keys(WK)[0];fixD();ow=null;onb();all()}
-async function push(s){if(DB)try{await DB.doc("data/users/"+UID+"/app").set({s,t:JSON.parse(s)._t})}catch(e){}}
-async function pull(first){if(!DB)return;try{const s=await DB.doc("data/users/"+UID+"/app").get();let lt=0;try{lt=JSON.parse(localStorage.getItem(SK)||"{}")._t||0}catch(e){}
-if(s.exists&&s.data().t>lt){try{localStorage.setItem(SK,s.data().s)}catch(e){}applyState(JSON.parse(s.data().s));toast("Dados atualizados")}else if(first||!s.exists||s.data().t<lt)save()}catch(e){}}
+function warn(t){let e=$("#wn");if(!t){e&&e.remove&&e.remove();return}if(!e){e=document.createElement("div");e.id="wn";document.body.appendChild(e)}e.textContent=t}
+async function push(s){if(DB&&RDY)try{await DB.doc("data/users/"+UID+"/app").set({s,t:JSON.parse(s)._t})}catch(e){}}
+async function pull(){if(!DB)return;try{const s=await DB.doc("data/users/"+UID+"/app").get(),ls=localStorage.getItem(SK);let lt=0;try{lt=JSON.parse(ls||"{}")._t||0}catch(e){}
+RDY=true;if(s.exists&&s.data().t>lt){try{localStorage.setItem(SK,s.data().s)}catch(e){}applyState(JSON.parse(s.data().s));LASTS=SZ(ST());toast("Dados atualizados")}else if(ls&&(!s.exists||s.data().t<lt))await push(ls)}catch(e){}}
 async function cloud(){try{if(typeof claude==="undefined")return;const d=await claude.use("db"),u=await claude.use("user");if(!d||!u)return;const id=await u.id();if(!id)return;DB=d;UID=id;await pull(true)}catch(e){}}
-function onb(){const o=$("#onb");if(ONB){o&&o.remove&&o.remove();return}if(o)return;const d=document.createElement("div");d.id="onb";d.innerHTML=`<div class="card ob">${fl("b")}<h2>Bem-vinda!</h2><p class="mute">Vamos deixar o app com a sua cara.</p><label>Seu nome<input id="onn" placeholder="Como quer ser chamada?"></label><label>Seu desafio (opcional)<input id="onc" placeholder="Ex.: Viagem de férias"></label><label>Data do desafio<input id="ond" type="date"></label><label>Peso (kg)<input class="obm" data-k="peso" inputmode="decimal" placeholder="Ex.: 60"></label><label>Altura (m)<input id="ona" inputmode="decimal" placeholder="Ex.: 1,65"></label><p class="mute">As outras medidas você preenche depois, em Progresso. Até lá, os valores de lá são só exemplos.</p><button class="btn full obk">Começar</button></div>`;document.body.appendChild(d)}
+function onb(){const o=$("#onb");if(ONB){o&&o.remove&&o.remove();return}if(o)return;const d=document.createElement("div");d.id="onb";d.innerHTML=`<div class="card ob">${fl("b")}<h2>Bem-vinda!</h2><p class="mute">Vamos deixar o app com a sua cara.</p><label>Seu nome<input id="onn" placeholder="Como quer ser chamada?"></label><label>Seu desafio (opcional)<input id="onc" placeholder="Ex.: Viagem de férias"></label><label>Data do desafio<input id="ond" type="date" required></label><label>Peso (kg)<input class="obm" data-k="peso" inputmode="decimal" placeholder="Ex.: 60"></label><label>Altura (m)<input id="ona" inputmode="decimal" placeholder="Ex.: 1,65"></label><p class="mute">As outras medidas você preenche depois, em Progresso. Até lá, os valores de lá são só exemplos.</p><button class="btn full obk">Começar</button></div>`;document.body.appendChild(d)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()});
 document.addEventListener("click",e=>{const g=s=>e.target.closest(s);let t;
 if(t=g(".mu")){const i=+t.dataset.k;if(i>0){[M[i-1],M[i]]=[M[i],M[i-1]];op=-1;dieta()}}
@@ -347,6 +353,8 @@ else if(c("kk")){M[+t.dataset.i].o[+t.dataset.j].k=Math.max(0,Math.round(v||0));
 else if(c("ini")){if(v!=null){MS.find(x=>x[0]==t.dataset.k)[3]=v;all()}}
 else if(c("alt")){if(v&&v>.5&&v<2.6){ALT=v;all()}}
 else if(c("chn")){CHN=t.value.trim();all()}});
+document.addEventListener("click",e=>{if(e.target.closest(".bkx")){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([SZ(ST())],{type:"application/json"}));a.download="meu-treino-backup.json";document.body.appendChild(a);a.click();a.remove();toast("Backup salvo nos seus downloads")}});
+document.addEventListener("change",e=>{const t=e.target;if(t.classList&&t.classList.contains("bkr")&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!x.WK||!x.M)throw 0;applyState(x);LASTS="";save();toast("Backup restaurado")}catch(err){toast("Esse arquivo não parece um backup válido")}};r.readAsText(t.files[0]);t.value=""}});
 all();onb();cloud();
 </script>
 </body>
