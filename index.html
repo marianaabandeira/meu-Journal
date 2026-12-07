@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>try{document.documentElement.dataset.theme=localStorage.getItem("meutreino_tema")||"dark"}catch(e){}</script>
 <title>Meu Treino</title><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4A1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Meu Treino"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=DM+Sans:wght@400;500;700&display=swap">
 <style>
@@ -114,7 +114,7 @@ textarea{width:100%;min-height:110px;font:inherit;color:var(--ink);background:tr
 .ob input{display:block;width:100%;min-width:0;max-width:100%;height:46px;padding:0 16px;border-radius:14px;-webkit-appearance:none;appearance:none;box-sizing:border-box;line-height:normal;font-size:16px}
 .ob input[type=date]{text-align:left;color-scheme:light}.ob input::-webkit-date-and-time-value{text-align:left;min-height:1.2em}.ob input[type=date]:invalid::before{content:"dd/mm/aaaa";color:#8A5A66}
 .ob .btn.full{height:50px;padding:0}
-#wn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));background:#B3263E;color:#fff;padding:12px 16px;border-radius:14px;z-index:30;font-weight:700}#dl{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25;display:flex;padding:16px}.ob2{margin:auto;width:100%;max-width:520px}.ob2 textarea{background:var(--bg);color:var(--ink)}#auth{position:fixed;inset:0;background:var(--hero);z-index:22;display:flex;padding:20px;overflow:auto}</style>
+#wn{position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));background:#B3263E;color:#fff;padding:12px 16px;border-radius:14px;z-index:30;font-weight:700}#dl{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:25;display:flex;padding:16px}.ob2{margin:auto;width:100%;max-width:520px}.ob2 textarea{background:var(--bg);color:var(--ink)}#auth{position:fixed;inset:0;background:var(--hero);z-index:22;display:flex;padding:20px;overflow:auto}.ch2 .mp{font-size:13px;padding:6px 8px}</style>
 </head>
 <body>
 <div class="app">
@@ -170,7 +170,7 @@ $(".bar").innerHTML=NAV.map(n=>`<button data-v="${n[0]}"><span>${n[1]}</span>${n
 $(".side").insertAdjacentHTML("beforeend",NAV.map(n=>`<button data-v="${n[0]}">${n[1]}  ${n[2]}</button>`).join(""));
 function hoje(){const n=N(),hr=n.getHours(),w=WK[tw],k=kc(),cd=CARN?Math.max(0,Math.ceil((new Date(CARN+"T00:00")-n)/864e5)):0,ti=iso(n);
 const sa=hr<5?NAME+", vai dormir!":(hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite")+", "+NAME+"!",sub=hr<5?`São ${hr}h${dd(n.getMinutes())}. Músculo cresce dormindo, o ${w.g} espera até amanhã.`:`Hoje é dia de ${w.g}, VAMOOOS!`;
-$("#hoje").innerHTML=`<p class="mute" data-day="${ti}" style="cursor:pointer">${n.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</p><h1>${sa}</h1><p class="sub">${sub}</p>
+$("#hoje").innerHTML=`<div class="ch2" style="margin:0"><p class="mute" data-day="${ti}" style="cursor:pointer">${n.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"})}</p><button class="mini thm">${document.documentElement.dataset.theme=="dark"?"☀ Modo dia":"☾ Modo noite"}</button></div><h1>${sa}</h1><p class="sub">${sub}</p>
 <div class="week">${["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].map((d,i)=>{const x=wd(0,i),s=iso(x);return `<div data-day="${s}" class="${s==ti?"t ":""}${LOG.some(l=>l.d==s)?"ok":""}">${d}<b>${x.getDate()}</b></div>`}).join("")}</div>
 <div class="hero"><span class="tag">Treino ${tw}</span><h2>${esc(w.n)}</h2><p>${w.ex.length} exercícios, ${w.ex.reduce((a,e)=>a+e.s,0)} séries</p><button class="btn go">Começar treino</button></div>
 <div class="g3"><div class="card rose"><small>Calorias de hoje</small><div class="rw">${ring(k/GOAL,58,8,"#4A1220")}<div><b>${k}</b><br><small>de ${f(GOAL)} kcal</small></div></div></div>
@@ -375,6 +375,7 @@ else if(g(".arc")){if(!em()){msg("Digite o seu e-mail primeiro");return}const r=
 else if(g(".sout")){const ls=localStorage.getItem(SK);if(ls)await push(ls);if(DIRTY){toast("Sem conexão: suas últimas mudanças ainda não subiram. Tente de novo com internet.");return}await SBC.auth.signOut();localStorage.removeItem(SK);localStorage.removeItem("meutreino3_owner");location.reload()}
 else if(g(".npb")){const v=($("#npw")||{value:""}).value;if(v.length<6){toast("Use pelo menos 6 caracteres");return}const r=await SBC.auth.updateUser({password:v});toast(r.error?"Não consegui salvar a senha":"Senha atualizada");if(!r.error){const d=$("#dl");d&&d.remove()}}});
 window.addEventListener("online",()=>{const ls=localStorage.getItem(SK);if(DIRTY&&ls)push(ls)});
+document.addEventListener("click",e=>{if(e.target.closest(".thm")){const r=document.documentElement,t=r.dataset.theme=="dark"?"light":"dark";r.dataset.theme=t;try{localStorage.setItem("meutreino_tema",t)}catch(x){}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t=="dark"?"#4A1220":"#F7EDE4";hoje()}});
 all();onb();cloud();
 </script>
 </body>
